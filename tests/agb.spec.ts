@@ -1,23 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-test("AGB sind vollständig erreichbar und stimmen mit den vereinbarten Vor-Ort-Kosten überein", async ({ page }) => {
-  await page.goto("/agb/");
-
-  await expect(page).toHaveTitle("Allgemeine Geschäftsbedingungen | ElektroNIK");
-  await expect(page.getByRole("heading", { name: "Allgemeine Geschäftsbedingungen" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "§ 25 Schlussbestimmungen" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "§ 22 Verbraucherschlichtung" })).toBeVisible();
-  await expect(page.getByText(/Beratungen oder Besichtigungen vor Ort sind kostenpflichtig/)).toBeVisible();
-  await expect(page.getByText(/Ein Angebot oder Kostenanschlag wird auf Wunsch des Auftraggebers erstellt/)).toBeVisible();
-  await expect(page.getByText(/grundsätzlich kostenlos/)).toHaveCount(0);
-  await expect(page.getByText(/Netzanalysen mit modernem Messsystem/)).toBeVisible();
-  await expect(page.getByText(/Messungen und Prüfungen elektrischer Anlagen/)).toHaveCount(0);
-  await expect(page.getByText(/DGUV V3|Prüfprotokolle oder Gutachten/)).toHaveCount(0);
+test("AGB werden nicht mehr als öffentliche Seite ausgeliefert", async ({ request }) => {
+  const response = await request.get("/agb/");
+  expect(response.status()).toBe(404);
 });
 
 test("Impressum enthält die bestätigten Berufsangaben ohne interne Prüfhilfen", async ({ page }) => {
   await page.goto("/impressum/");
 
+  await expect(page.getByText("Ardeystraße 93")).toBeVisible();
+  await expect(page.getByText("44139 Dortmund")).toBeVisible();
+  await expect(page.getByRole("link", { name: "0231 5493-0" })).toHaveAttribute("href", "tel:+4923154930");
+  await expect(page.getByRole("link", { name: "info@hwk-do.de" })).toHaveAttribute("href", "mailto:info@hwk-do.de");
+  await expect(page.getByText("Reinoldistraße 7-9")).toHaveCount(0);
   await expect(page.getByText("Staat der Verleihung: Deutschland")).toBeVisible();
   await expect(page.getByRole("link", { name: "Gesetze im Internet" })).toHaveAttribute(
     "href",
@@ -31,4 +26,11 @@ test("Impressum enthält die bestätigten Berufsangaben ohne interne Prüfhilfen
 
   await page.goto("/datenschutz/");
   await expect(page.locator(".legal-notice")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "2. Website-Hosting und technische Betreuung" })).toBeVisible();
+  await expect(page.getByText(/Die Website wird als statischer Export im IONOS-Webhosting-Plus-Tarif betrieben/)).toBeVisible();
+  await expect(page.getByText(/Speicherdauer für Zugriffs- und Logdaten beträgt acht Wochen/)).toBeVisible();
+  await expect(page.getByText(/180 Tage berücksichtigt/)).toBeVisible();
+  await expect(page.getByText(/Link „In Maps öffnen“ anklicken/)).toBeVisible();
+  await expect(page.locator(".legal-page")).toContainText(/ME Digitale Maximilian Dirr & Enrico Mancuso GbR/);
+  await expect(page.locator(".legal-page")).not.toContainText("muss vor Veröffentlichung");
 });

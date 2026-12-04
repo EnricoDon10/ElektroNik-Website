@@ -36,7 +36,6 @@ export default function SiteFooter() {
             <strong>Rechtliches</strong>
             <a href="/impressum/">Impressum</a>
             <a href="/datenschutz/">Datenschutz</a>
-            <a href="/agb/">AGB</a>
             <ConsentSettingsLink />
           </div>
         </nav>
@@ -44,7 +43,9 @@ export default function SiteFooter() {
         <div className="footer-bottom">
           <span className="footer-credit">
             <span>© {new Date().getFullYear()} {siteContact.businessName} Meisterbetrieb</span>
-            <span>Website Powered by ME Digitale</span>
+            <a href="https://medigitale.de/" rel="noopener noreferrer" target="_blank">
+              WEBSEITE VON ME DIGITALE
+            </a>
           </span>
           <span>Mit Energie. Mit Verstand.</span>
         </div>

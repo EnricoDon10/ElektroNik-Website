@@ -15,7 +15,7 @@ export default function ImpressumPage() {
         <Link className="legal-back" href="/">← Zurück zur Startseite</Link>
         <p className="chapter">Rechtliches</p>
         <h1>Impressum</h1>
-        <p className="legal-updated">Stand: 2. November 2026</p>
+        <p className="legal-updated">Stand: 4. Dezember 2026</p>
 
         <section>
           <h2>Angaben gemäß § 5 DDG</h2>
@@ -40,8 +40,10 @@ export default function ImpressumPage() {
           <h2>Berufsrechtliche Angaben</h2>
           <p>
             Zuständige Handwerkskammer: {siteContact.chamber}<br />
-            Reinoldistraße 7-9<br />
-            44135 Dortmund
+            {siteContact.chamberStreet}<br />
+            {siteContact.chamberPostalCode} {siteContact.chamberCity}<br />
+            Tel.: <a href={siteContact.chamberPhoneHref}>{siteContact.chamberPhone}</a><br />
+            E-Mail: <a href={siteContact.chamberEmailHref}>{siteContact.chamberEmail}</a>
           </p>
           <p>
             Gesetzliche Berufsbezeichnung: {siteContact.professionalTitle}<br />

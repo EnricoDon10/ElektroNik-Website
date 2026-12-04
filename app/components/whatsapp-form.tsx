@@ -108,7 +108,9 @@ export default function WhatsAppForm() {
         type="submit"
       >
         <span className="form-button-content">
-          <Image alt="" aria-hidden="true" height={22} src="/whatsapp.svg" width={22} />
+          <span aria-hidden="true" className="whatsapp-mark">
+            <Image alt="" height={22} src="/whatsapp.svg" width={22} />
+          </span>
           Anfrage in WhatsApp öffnen
         </span>
         <span aria-hidden="true">↗</span>

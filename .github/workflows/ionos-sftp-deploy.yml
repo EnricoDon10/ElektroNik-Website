@@ -282,7 +282,7 @@ jobs:
           SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
         run: |
           set -euo pipefail
-          for route in / /impressum/ /datenschutz/ /agb/; do
+          for route in / /impressum/ /datenschutz/ /robots.txt /sitemap.xml; do
             echo "Checking ${SITE_URL}${route}"
             curl --location --fail --silent --show-error \
               --retry 5 --retry-connrefused --retry-delay 3 \

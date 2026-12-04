@@ -149,10 +149,14 @@ test("Leistungskarten, Kontakt, Ablauf und Footer zeigen die bestätigten Angabe
 
   await expect(page.locator(".header-cta-label")).toHaveText("Leistung anfragen");
   await expect(page.locator(".form-head")).toContainText("Leistung anfragen");
-  await expect(page.locator(".form-button-content img[src='/whatsapp.svg']")).toBeVisible();
+  await expect(page.locator(".header-cta .whatsapp-mark img[src='/whatsapp.svg']")).toBeVisible();
+  await expect(page.locator(".form-button-content .whatsapp-mark img[src='/whatsapp.svg']")).toBeVisible();
   await expect(page.getByRole("listitem", { name: "Schritt 03: Terminvereinbarung" })).toBeVisible();
   await expect(page.locator("#ablauf")).not.toContainText("Vor-Ort-Beratungen sind kostenpflichtig");
-  await expect(page.locator(".footer-credit")).toContainText("Website Powered by ME Digitale");
+  await expect(page.getByRole("link", { name: "WEBSEITE VON ME DIGITALE" })).toHaveAttribute(
+    "href",
+    "https://medigitale.de/",
+  );
 
   await expect(page.getByRole("button", { name: "Wie entsteht ein transparentes Angebot?" })).toHaveCount(0);
   await page.getByRole("button", { name: "Arbeitet ElektroNIK für Privat- und Gewerbekunden?" }).click();
