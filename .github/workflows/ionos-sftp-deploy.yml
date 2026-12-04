@@ -198,8 +198,21 @@ jobs:
 
           : > "$trusted"
           while IFS= read -r key_line; do
-            printf '%s\n' "$key_line" > "$single_key"
-            fingerprint="$(ssh-keygen -E sha256 -lf "$single_key" | awk '{print $2}')"
+            read -r key_host key_type key_data _ <<< "$key_line"
+            case "$key_type" in
+              ecdsa-sha2-nistp256|ssh-rsa|ssh-ed25519) ;;
+              *) continue ;;
+            esac
+
+            printf '%s %s\n' "$key_type" "$key_data" > "$single_key"
+            if ! fingerprint="$(ssh-keygen -E sha256 -lf "$single_key" 2>/dev/null | awk '{print $2}')"; then
+              echo "::warning::An SSH host key could not be parsed and will not be trusted."
+              continue
+            fi
+            if [[ -z "$fingerprint" ]]; then
+              echo "::warning::An SSH host key did not yield a fingerprint and will not be trusted."
+              continue
+            fi
 
             case "$fingerprint" in
               SHA256:J4oM+B2g7zZWAI3DolXR1e4vdIMrGO301kEN14/slsQ|SHA256:psLDE8kfhoS9GWrc/GTrdlPvyKPcWcGZv2JxOCvwF3w|SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q)
